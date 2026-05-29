@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── design tokens — research-terminal palette ─────────────────────────── */
+:root {
+  --paper:    #0d1117;
+  --paper-2:  #161b22;
+  --paper-3:  #1c222b;
+  --ink:      #e6edf3;
+  --ink-2:    #9ca3af;
+  --ink-mute: #6b7280;
+  --accent:   #4f8cff;
+  --accent-soft: rgba(79, 140, 255, 0.14);
+  --positive: #22c55e;
+  --negative: #ef4444;
+  --warning:  #eab308;
+  --rule:     rgba(230, 237, 243, 0.08);
+
+  /* density (overridden by [data-density]) */
+  --base-fs: 13px;
+  --table-pad-y: 7px;
+  --table-pad-x: 10px;
+  --row-h: 1.4;
+}
+
+html[data-theme="light"] {
+  --paper:    #fafaf7;
+  --paper-2:  #ffffff;
+  --paper-3:  #f0eee8;
+  --ink:      #14181f;
+  --ink-2:    #5b6370;
+  --ink-mute: #8a92a0;
+  --accent-soft: rgba(79, 140, 255, 0.10);
+  --rule:     rgba(20, 24, 31, 0.10);
+}
+
+html[data-density="compact"]     { --table-pad-y: 4px;  --table-pad-x: 8px;  --row-h: 1.25; --base-fs: 12px; }
+html[data-density="standard"]    { --table-pad-y: 7px;  --table-pad-x: 10px; --row-h: 1.4;  --base-fs: 13px; }
+html[data-density="comfortable"] { --table-pad-y: 10px; --table-pad-x: 14px; --row-h: 1.55; --base-fs: 14px; }
+
+/* ── base resets ───────────────────────────────────────────────────────── */
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--base-fs);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+* { box-sizing: border-box; }
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* tabular numerals everywhere we have a number */
+.num, table td, table th, .font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── utility classes ───────────────────────────────────────────────────── */
+.hairline { border-color: var(--rule); }
+
+.kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--ink-2);
+  background: var(--paper-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.chip-accent   { color: var(--accent);   border-color: var(--accent);   background: var(--accent-soft); }
+.chip-positive { color: var(--positive); border-color: rgba(34,197,94,0.5); background: rgba(34,197,94,0.08); }
+.chip-negative { color: var(--negative); border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.08); }
+.chip-warning  { color: var(--warning);  border-color: rgba(234,179,8,0.5); background: rgba(234,179,8,0.08); }
+
+/* ── tables ────────────────────────────────────────────────────────────── */
+.dense-table {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+.dense-table thead th {
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+}
+.dense-table thead th.cursor-pointer:hover { color: var(--ink-2); }
+.dense-table thead th.sort-active { color: var(--ink); }
+.dense-table tbody td {
+  padding: var(--table-pad-y) var(--table-pad-x);
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  line-height: var(--row-h);
+}
+.dense-table tbody tr:hover { background: rgba(255,255,255,0.015); }
+.dense-table tbody tr:last-child td { border-bottom: 0; }
+.dense-table .right { text-align: right; }
+.dense-table .num   { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum'; }
+
+/* ── inputs / buttons ──────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+.btn:hover { background: var(--paper-3); border-color: rgba(230,237,243,0.18); }
+.btn-accent { border-color: var(--accent); color: var(--accent); }
+.btn-accent:hover { background: var(--accent-soft); }
+.btn-danger { border-color: rgba(239,68,68,0.5); color: var(--negative); }
+.btn-danger:hover { background: rgba(239,68,68,0.08); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.input {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: inherit;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* ── delta colors ──────────────────────────────────────────────────────── */
+.up   { color: var(--positive); }
+.down { color: var(--negative); }
+.mute { color: var(--ink-mute); }
+
+/* ── section dividers ──────────────────────────────────────────────────── */
+.section-rule {
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ── markdown-ish prose (for thesis pillar bodies, etc.) ───────────────── */
+.prose-ink p { margin: 0 0 8px 0; line-height: 1.55; }
+.prose-ink p:last-child { margin-bottom: 0; }
+.prose-ink strong { color: var(--ink); font-weight: 600; }
+.prose-ink em { color: var(--ink-2); font-style: italic; }
+
+/* citation chips */
+.cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 14px;
+  padding: 0 4px;
+  margin: 0 1px;
+  border-radius: 3px;
+  background: var(--paper-3);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  vertical-align: super;
+}
+.cite:hover { background: var(--accent-soft); }
+
+/* sticky page header (used on research page) */
+.sticky-strip {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── mobile / responsive ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Dense tables become horizontally scrollable instead of overflowing the
+     viewport. Numeric columns stay on one line; text columns still wrap. */
+  .dense-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .dense-table thead th { white-space: nowrap; }
+  .dense-table .num,
+  .dense-table .right { white-space: nowrap; }
+
+  /* Larger tap targets on touch. */
+  .dense-table thead th.cursor-pointer { padding-top: 9px; padding-bottom: 9px; }
+  .btn { min-height: 34px; }
+
+  html[data-direction="terminal"] body::before { letter-spacing: 0.25em; }
+}
+
+/* Any element can opt into a horizontal-scroll container on small screens. */
+@media (max-width: 640px) {
+  .scroll-x-mobile { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+}
+
+/* ── Terminal direction ── Bloomberg-grade ──────────────────────────────── */
+html[data-direction="terminal"] body,
+html[data-direction="terminal"] h1,
+html[data-direction="terminal"] h2,
+html[data-direction="terminal"] h3,
+html[data-direction="terminal"] .dense-table tbody td,
+html[data-direction="terminal"] .dense-table thead th,
+html[data-direction="terminal"] .prose-ink p,
+html[data-direction="terminal"] input,
+html[data-direction="terminal"] button {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  letter-spacing: -0.01em;
+}
+html[data-direction="terminal"] .dense-table tbody td,
+html[data-direction="terminal"] .dense-table thead th { border-right: 1px solid var(--rule); }
+html[data-direction="terminal"] .dense-table tbody td:last-child,
+html[data-direction="terminal"] .dense-table thead th:last-child { border-right: none; }
+html[data-direction="terminal"] .dense-table thead th { background: var(--paper-2); text-transform: uppercase; }
+html[data-direction="terminal"] .dense-table tbody tr:nth-child(even) td { background: rgba(255,255,255,0.012); }
+html[data-direction="terminal"] [class*="rounded"],
+html[data-direction="terminal"] .chip,
+html[data-direction="terminal"] .kbd,
+html[data-direction="terminal"] .input,
+html[data-direction="terminal"] .btn { border-radius: 0 !important; }
+html[data-direction="terminal"] body::before {
+  content: 'TRADE—DASH · TERMINAL';
+  position: fixed; left: 0; right: 0; top: 0;
+  height: 12px; z-index: 100;
+  background: var(--accent); color: var(--paper);
+  font: 700 8px/12px 'JetBrains Mono', monospace;
+  letter-spacing: 0.4em; text-align: center;
+  padding-top: 1px;
+}
+html[data-direction="terminal"] header.app-header { top: 12px !important; }
